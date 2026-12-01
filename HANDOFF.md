@@ -13,6 +13,7 @@ No slice is in flight. The Advisor-era overhaul and follow-up work (PRs #29–#6
 - **#89** — Design polish pass: figure text wrapping fixed, the Advisor drawn into Fig. 1, figures readable on phones, a new robot mark and share card, and the overview title block reworked.
 - **#90** — Vercel Web Analytics via `@vercel/analytics` `inject()` replaces the dormant analytics loader; CSP unchanged (same-origin `/_vercel/insights`).
 - **#91** — IndexNow ownership key file `client/public/57a7f81c28a6f76c62f791f3228c20be.txt`, served at the site root. Public by design (search engines fetch it to verify the site); URL submission runs outside this repo. No runtime change.
+- **#93** — README “Domain, DNS and uptime” notes: Better Stack homepage monitor, CAA records (Let’s Encrypt and Google Trust Services only), and the no-mail SPF/DMARC lockdown. Docs only.
 
 ## Historical backlog (reference only)
 
