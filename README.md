@@ -126,6 +126,14 @@ Vercel’s Git integration builds PR previews for review and deploys commits on 
 
 Set `VITE_SITE_URL` in the Vercel production environment so metadata uses absolute URLs. Analytics uses Vercel Web Analytics, enabled per project in the Vercel dashboard. The script and beacon are same-origin under `/_vercel/insights`, so the committed Content Security Policy needs no change. Self-hosted `pnpm start` serves no analytics.
 
+### Domain, DNS and uptime
+
+Verified 2026-12-01. DNS for `worksmithlabs.com` is managed in Squarespace.
+
+- **Uptime:** Better Stack (owner’s account, free plan) checks `https://www.worksmithlabs.com/` every 3 minutes and emails the owner on failure. The site has no `/api/health` route, so the monitor checks the homepage.
+- **CAA:** the apex allows only `0 issue "letsencrypt.org"` (Vercel’s certificates) and `0 issue "pki.goog"` (Google Trust Services); added 2026-12-01. Before any service issues a certificate for a `worksmithlabs.com` name from another certificate authority, add a CAA `issue` record for that CA, or the certificate will fail to issue or renew.
+- **Email:** the domain sends no mail and is locked down on purpose with the Squarespace “Email Security” preset: SPF `v=spf1 -all`, DMARC `p=reject; sp=reject; adkim=s; aspf=s`, and an empty DKIM record. If the site ever needs to send email, change those records first.
+
 ---
 
 ## CI and security
