@@ -60,7 +60,7 @@ AI assistants can read the methodology canonically via [`/llms.txt`](https://www
 
 ## Tech stack (at a glance)
 
-- **React 19** + **Vite 8** (SPA), with **TypeScript 6**
+- **React 19** + **Vite 8** (SPA), with **TypeScript 7**
 - **wouter** for routing, **Tailwind CSS 4** + Radix/shadcn-style primitives for UI
 - **Express 4** for static files and SPA fallback when self-hosting
 - **Vercel** for the public deployment (`vercel.json` + SPA rewrites)
@@ -139,7 +139,7 @@ Verified 2026-12-01. DNS for `worksmithlabs.com` is managed in Squarespace.
 ## CI and security
 
 - [CI](./.github/workflows/ci.yml) runs on pull requests and pushes to `main`. It uses a frozen install, fails on high or critical production dependency advisories, and checks types, the build, generated prompt and `llms.txt` drift, and the [800-line cap](./PROJECT.md#q1-the-800-line-cap-and-its-exemptions). Branch protection configures the `ci` check in strict mode, which requires the PR branch to be up to date.
-- [Dependabot](./.github/dependabot.yml) checks npm dependencies and GitHub Actions monthly. It groups npm minor and patch updates and groups Actions updates. It excludes major version updates for `express`, `@types/express`, `@types/node`, and `typescript`, plus major and minor updates for `lucide-react`. The pnpm overrides are declared in [`package.json`](./package.json) and recorded in [`pnpm-lock.yaml`](./pnpm-lock.yaml).
+- [Dependabot](./.github/dependabot.yml) checks npm dependencies and GitHub Actions monthly. It groups npm minor and patch updates and groups Actions updates. It excludes major version updates for `express`, `@types/express`, and `@types/node`, plus major and minor updates for `lucide-react`. The pnpm overrides are declared in [`package.json`](./package.json) and recorded in [`pnpm-lock.yaml`](./pnpm-lock.yaml).
 - GitHub CodeQL default setup, secret scanning, and secret scanning push protection are enabled. See [`SECURITY.md`](./SECURITY.md) for private vulnerability reporting instructions.
 
 ---
